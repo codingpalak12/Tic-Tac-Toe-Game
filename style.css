@@ -1,0 +1,67 @@
+* {
+  margin: 0;
+  padding: 0;
+  border: border-box;
+}
+.nav {
+  background-color: lightpink;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 25px;
+}
+h1 {
+  justify-content: center;
+  text-align: center;
+  color : purple;
+  font-family: cursive;
+  
+}
+.container {
+  height: 70vh;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+.game {
+  height: 60vmin;
+  width: 60vmin;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5vmin;
+ 
+}
+.box {
+  height: 18vmin;
+  width: 18vmin;
+  border-radius: 1rem;
+  box-shadow: 0 0 1rem rgba(0, 0, 0, 0.3);
+  font-size: 14vmin;
+  color: palevioletred;
+}
+#newGame {
+  background-color: deeppink;
+  color: white;
+  padding: 4px;
+  border-radius: 10px;
+  
+}
+
+#winner {
+  text-align: center;
+  font-size: 50px;
+  
+  /* 1. Apply the linear gradient as a background */
+  background: linear-gradient(180deg, #F25F16, #F25F16,#F25F16, #D92780, #D92780, #F25F16, #D92780, #D92780, #D92780);
+ text-shadow: 1px solid grey;
+  /* 2. Clip the background to the text */
+  -webkit-background-clip: text;
+  background-clip: text;
+ 
+  /* 3. Make the actual text transparent */
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
