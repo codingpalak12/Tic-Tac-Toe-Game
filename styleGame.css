@@ -1,0 +1,379 @@
+/* Global reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Page background with blue gradient */
+body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #B8D4F0 0%, #7FB0E0 28%, #2A5AA8 62%, #071A3A 100%);
+  color: #fff;
+  padding: 22px 28px 10px;
+  overflow-x: hidden;
+}
+
+/* Top-left soft white glow */
+body::before {
+  content: "";
+  position: fixed;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(255, 255, 255, .35), transparent 70%);
+  border-radius: 50%;
+  left: 12%;
+  top: 8%;
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+/* Bottom-right soft cyan glow */
+body::after {
+  content: "";
+  position: fixed;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(125, 249, 255, .35), transparent 70%);
+  border-radius: 50%;
+  right: 8%;
+  bottom: 5%;
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+/* Header - frosted glass navbar */
+header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, .22);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 18px;
+  padding: 14px 22px;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* Logo text and icon */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #0B3B8F;
+  font-size: 19px;
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  background: #0B3B8F;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  font-size: 18px;
+}
+
+/* Second word of logo in accent cyan */
+.logo span:last-child {
+  color: #00B7FF;
+}
+
+/* Navigation links */
+nav {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+nav a {
+  color: #1A3A6A;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Active nav link with cyan underline */
+nav a.active {
+  color: #0B3B8F;
+  border-bottom: 3px solid #00B7FF;
+  padding-bottom: 3px;
+}
+
+/* Circular user avatar */
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #DDEEFF;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+
+/* Main layout - 3 column grid */
+main {
+  position: relative;
+  z-index: 2;
+  max-width: 1320px;
+  margin: 22px auto;
+  display: grid;
+  grid-template-columns: 300px 1fr 300px;
+  gap: 22px;
+  align-items: start;
+}
+
+/* Shared card style - frosted glass panel */
+.card {
+  background: rgba(255, 255, 255, .18);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, .18);
+}
+
+.card h2 {
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: #0B3B8F;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+/* Centered card heading for game board */
+.card h2.center {
+  justify-content: center;
+  color: #0A6BC2;
+  font-size: 16px;
+}
+
+/* Scoreboard - score row */
+.score-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, .28);
+  border: 1px solid rgba(255, 255, 255, .4);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+
+.score-row b {
+  color: #0B2A6B;
+  font-size: 14px;
+}
+
+.score-row small {
+  color: #3A5A8A;
+  font-size: 12px;
+  display: block;
+}
+
+/* Big glowing score number */
+.score-num {
+  font-size: 28px;
+  font-weight: 900;
+  color: #00B7FF;
+  text-shadow: 0 0 12px rgba(0, 183, 255, .6);
+}
+
+/* Player badge circle */
+.badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  background: #fff;
+  color: #0B3B8F;
+}
+
+/* Thin divider line */
+.divider {
+  height: 1px;
+  background: rgba(255, 255, 255, .5);
+  margin: 18px 0 12px;
+}
+
+/* Turn label */
+.turn-label {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #3A5A8A;
+  font-weight: 700;
+}
+
+/* Current turn pill */
+.turn-pill {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #0B3B8F;
+  color: #fff;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-weight: 700;
+  box-shadow: 0 0 20px rgba(0, 183, 255, .5);
+}
+
+.turn-pill span {
+  width: 24px;
+  height: 24px;
+  background: #00E5FF;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #003;
+  font-weight: 900;
+}
+
+/* Reset game button */
+.btn-reset {
+  margin-top: 12px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .5);
+  background: rgba(10, 30, 70, .35);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Game board - 3x3 grid */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+/* Individual board cell */
+.cell {
+  aspect-ratio: 1;
+  background: rgba(255, 255, 255, .32);
+  border: 1px solid rgba(255, 255, 255, .6);
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 52px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: .15s;
+  color: #7DF9FF;
+  text-shadow: 0 0 18px #00E5FF, 0 0 30px #00B7FF;
+}
+
+.cell:hover {
+  background: rgba(255, 255, 255, .45);
+  transform: scale(1.03);
+}
+
+/* Winning cells highlight */
+.cell.win {
+  background: #00B7FF;
+  color: #fff;
+  box-shadow: 0 0 25px #00E5FF;
+}
+
+/* Play Again button */
+.btn-play {
+  display: block;
+  margin: 22px auto 10px;
+  background: linear-gradient(90deg, #00B7FF, #2563EB);
+  color: #fff;
+  border: none;
+  padding: 13px 28px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0, 183, 255, .5);
+}
+
+/* Game status text */
+.status {
+  text-align: center;
+  color: #2A4A7A;
+  font-size: 13px;
+}
+
+/* How to play - step row */
+.step {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+/* Numbered step circle */
+.num {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, .35);
+  border: 1px solid rgba(255, 255, 255, .6);
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  color: #0B3B8F;
+}
+
+.step b {
+  color: #0B2A6B;
+  font-size: 14px;
+}
+
+.step p {
+  color: #3A5A8A;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Pro-tip box */
+.tip {
+  background: rgba(255, 255, 255, .28);
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 13px;
+  color: #1A3A6A;
+  line-height: 1.5;
+}
+
+.tip b {
+  color: #0B3B8F;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  color: rgba(255, 255, 255, .7);
+  font-size: 12px;
+  padding: 18px;
+}
+
+/* Responsive - stack columns and hide nav */
+@media (max-width: 1000px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  nav {
+    display: none;
+  }
+}
