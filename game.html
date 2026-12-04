@@ -1,39 +1,46 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title></title>
-<link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIC TAC TOE</title>
+<link rel="stylesheet" href="styleGame.css">
 </head>
-
 <body>
-  <nav class="nav">
-    <p>Tic Tac Toe</p>
-    <button id="newGame">New Game</button>
-  </nav>
-  <heading>
-    <h1>~ Tic Tac Toe ~</h1>
-  </heading>
-  <main class="container">
-    <div class="game">
-    <button class="box"></button>
-    <button class="box"></button>
-    <button class="box"></button>
-    <br>
-    <button class="box"></button>
-    <button class="box"></button>
-    <button class="box"></button>
-    <br>
-    <button class="box"></button>
-    <button class="box"></button>   
-    <button class="box"></button>
+<header>
+  <div class="logo"><div class="logo-icon">▦</div><div>TIC <span>TAC TOE</span></div></div>
+  <nav><a href="#" class="active">Home</a><a href="#">How to Play</a><a href="#">Settings</a><a href="#">Profile</a><div class="avatar">👤</div></nav>
+</header>
+<main>
+  <section class="card">
+    <h2>🏆 SCOREBOARD</h2>
+    <div class="score-row"><div style="display:flex;gap:10px;align-items:center"><div class="badge">X</div><div><b>Player X Wins</b><small>First Player</small></div></div><div class="score-num" id="scoreX">0</div></div>
+    <div class="score-row"><div style="display:flex;gap:10px;align-items:center"><div class="badge">O</div><div><b>Player O Wins</b><small>Second Player</small></div></div><div class="score-num" id="scoreO">0</div></div>
+    <div class="score-row"><div style="display:flex;gap:10px;align-items:center"><div class="badge">🤝</div><div><b>Draws</b><small>Tied Games</small></div></div><div class="score-num" id="scoreD">0</div></div>
+    <div class="divider"></div>
+    <div class="turn-label">CURRENT TURN</div>
+    <div class="turn-pill"><span id="turnBadge">X</span><span id="turnText">X's Turn</span></div>
+    <button class="btn-reset" onclick="resetScore()">↻ RESET SCORE</button>
+  </section>
+  <section class="card">
+    <h2 class="center">GAME BOARD</h2>
+    <div class="board" id="board">
+      <div class="box" id="1"></div> <div ></div> <div></div>
+      <div></div> <div></div> <div></div>
+      <div></div> <div></div> <div></div>
     </div>
-  </main>
-  <footer>
-    <p id="winner"></p>
-  </footer>
-</body>
+    <button class="btn-play" onclick="resetBoard()">▶ PLAY AGAIN</button>
+    <p class="status" id="status">Match in progress • Player X to move</p>
+  </section>
+  <section class="card">
+    <h2>💡 HOW TO PLAY</h2>
+    <div class="step"><div class="num">1</div><div><b>Take turns placing X or O</b><p>Players alternate turns placing their mark on the board.</p></div></div>
+    <div class="step"><div class="num">2</div><div><b>Get three in a row to win</b><p>Align three marks horizontally, vertically, or diagonally.</p></div></div>
+    <div class="step"><div class="num">3</div><div><b>Match is a draw if the board is full</b><p>If no one wins and the board fills up, it's a draw.</p></div></div>
+    <div class="tip"><b>💡 TIP:</b> Plan ahead and block your opponent! Watch for two in a row and stop their win.</div>
+  </section>
+</main>
+<footer>© 2026 Tic Tac Toe • Developed by Palak Chauhan • Fair Play</footer>
 <script src="script.js"></script>
+</body>
 </html>
