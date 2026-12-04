@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIC TAC TOE - Palak Chauhan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="float float-x1">X</div>
+  <div class="float float-o1">O</div>
+  <div class="float float-o2">O</div>
+  <div class="float float-x2">X</div>
+  <div class="live"><i></i> Live &nbsp;•&nbsp; 120 players online</div>
+  <div class="container">
+    <div class="left">
+      <h1>TIC TAC TOE</h1>
+      <p class="dev">Developed by <b>Palak Chauhan</b></p>
+      <p class="quote">Trading Xs and Os,<br> but mostly just trying to block your next move.</p>
+      <button class="btn" id="computer" onclick="location.href='game.html?mode=computer'"><span>🤖</span> Play with Computer</button>
+      <button class="btn" id="friend" onclick="location.href='game.html?mode=friend'"><span>👥</span> Play with Friend</button>
+    </div>
+    <div class="right">
+      <div class="board-wrap">
+        <div class="win-line"></div>
+        <div class="board">
+          <div class="cell x">X</div><div class="cell o">O</div><div class="cell x">X</div>
+          <div class="cell o">O</div><div class="cell x">X</div><div class="cell o">O</div>
+          <div class="cell x">X</div><div class="cell o">O</div><div class="cell x">X</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
